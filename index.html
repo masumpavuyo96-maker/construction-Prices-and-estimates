@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Construction Material Prices</title>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: #f9f9f9;
+      color: #333;
+    }
+    h1 {
+      text-align: center;
+      color: #222;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    th, td {
+      padding: 12px;
+      border: 1px solid #ddd;
+      text-align: center;
+    }
+    th {
+      background: #0073e6;
+      color: white;
+    }
+    tr:nth-child(even) {
+      background: #f2f2f2;
+    }
+    .footer {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 14px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <h1>Latest Construction Material Prices</h1>
+  <p style="text-align:center;">Updated regularly to reflect current market prices.</p>
+
+  <table id="priceTable">
+    <thead>
+      <tr>
+        <th>Material</th>
+        <th>Unit</th>
+        <th>Price</th>
+        <th>Last Updated</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <div class="footer">
+    © 2025 Your Company Name
+  </div>
+
+  <script>
+    // 👇 PASTE YOUR GOOGLE SHEET CSV LINK BETWEEN THE QUOTES
+    const sheetUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTT4rwqy1_9zUgz3DXx6d-pNIhllBCYhwD1GZ2-03FGi7QFs9AN36cMpxnEhLRQ7CafbZh7AcdEvc-L/pub?output=csv";
+
+    fetch(sheetUrl)
+      .then(response => response.text())
+      .then(data => {
+        const rows = data.split("\n").slice(1); // skip header row
+        const tableBody = document.querySelector("#priceTable tbody");
+
+        rows.forEach(row => {
+          const cols = row.split(",");
+          if (cols.length > 1) {
+            const tr = document.createElement("tr");
+            cols.forEach(col => {
+              const td = document.createElement("td");
+              td.textContent = col.trim();
+              tr.appendChild(td);
+            });
+            tableBody.appendChild(tr);
+          }
+        });
+      });
+  </script>
+</body>
+</html>
